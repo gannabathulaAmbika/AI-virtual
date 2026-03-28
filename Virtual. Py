@@ -1,0 +1,64 @@
+import speech_recognition as sr
+import pyttsx3
+import datetime
+import webbrowser
+
+# Initialize text-to-speech engine
+engine = pyttsx3.init()
+
+def speak(text):
+    print("Assistant:", text)
+    engine.say(text)
+    engine.runAndWait()
+
+def listen():
+    r = sr.Recognizer()
+    with sr.Microphone() as source:
+        print("Listening...")
+        r.adjust_for_ambient_noise(source)
+        audio = r.listen(source)
+
+    try:
+        command = r.recognize_google(audio)
+        print("You said:", command)
+        return command.lower()
+    except:
+        print("Sorry, could not understand.")
+        return ""
+
+def assistant():
+    speak("Hello, how can I help you?")
+    
+    while True:
+        command = listen()
+
+        if "open google" in command:
+            speak("Opening Google")
+            webbrowser.open("https://www.google.com")
+
+        elif "time" in command:
+            time = datetime.datetime.now().strftime("%H:%M:%S")
+            speak("Current time is " + time)
+
+        elif "exit" in command or "stop" in command:
+            speak("Goodbye!")
+            break
+
+        else:
+            speak("I didn't understand that")
+
+# Run assistant
+assistant()
+OUTPUT :
+Assistant: Hello, how can I help you?
+Listening...
+You said: open google
+Assistant: Opening Google
+
+Listening...
+You said: tell me the time
+Assistant: Current time is 14:35:20
+
+Listening...
+You said: stop
+Assistant: Goodbye!
